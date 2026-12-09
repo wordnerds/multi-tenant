@@ -153,7 +153,10 @@ class Connection
             );
         }
 
-        if (Arr::get($existing, 'uuid') === optional($website)->uuid) {
+        if (
+            Arr::get($existing, 'uuid') === optional($website)->uuid
+            && $existing === $this->configuration($connection)
+        ) {
             $this->emitEvent(
                 new Events\Database\ConnectionSet($website, $connection, false)
             );

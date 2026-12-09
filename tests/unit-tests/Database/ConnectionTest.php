@@ -154,4 +154,24 @@ class ConnectionTest extends Test
         $this->connection->get()->reconnect();
         $this->connection->get()->getPdo();
     }
+
+    /**
+     * @test
+     */
+    public function setting_same_tenant_reuses_connection_until_its_configuration_changes()
+    {
+        $this->setUpHostnames(true);
+        $this->setUpWebsites(true, true);
+
+        $this->connection->set($this->website);
+        $original = $this->connection->get();
+
+        $this->connection->set($this->website);
+        $this->assertSame($original, $this->connection->get(), 'Unchanged configuration should reuse the connection.');
+
+        config(['tenancy.key' => Str::random()]);
+
+        $this->connection->set($this->website);
+        $this->assertNotSame($original, $this->connection->get(), 'Changed configuration should purge the connection.');
+    }
 }
