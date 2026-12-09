@@ -96,7 +96,7 @@ class Directory implements Filesystem
      * @param string $path
      * @return string
      */
-    public function localPath(string $path = null): string
+    public function localPath(?string $path = null): string
     {
         $path = $this->path($path);
 
